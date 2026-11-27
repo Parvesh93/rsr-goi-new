@@ -401,7 +401,7 @@
                 <span class="bold change-font-heading-imp">{{ $row->name }}</span>, son/daughter of
                 <span class="bold change-font-heading-imp">{{ $row->father_name }}</span>, has successfully completed
                 <span class="bold change-font-heading-imp">{{ $courseTitle }}</span> course from
-                <span class="bold change-font-heading-imp">{{ optional($batch)->cc_college }}</span>
+                <span class="bold change-font-heading-imp">{{ optional($batch)->cc_college }}</span>,
                 starting from <span class="bold change-font-heading-imp">{{ $startDate }}</span>
                 to <span class="bold change-font-heading-imp">{{ $endDate }}</span>.
             </p>
