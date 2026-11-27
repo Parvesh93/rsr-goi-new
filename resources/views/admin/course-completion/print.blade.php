@@ -347,7 +347,7 @@
         $code = $programShortcode;
         if ($programShortcode === 'ANM' || str_contains(strtoupper($programTitle), 'AUXILIARY')) {
             $code = 'ANM';
-            $courseTitle = 'Auxiliary Nurse Midwifery (ANM)';
+            $courseTitle = 'Auxiliary Nursing Midwifery (ANM)';
         } elseif ($programShortcode === 'GNM' || str_contains(strtoupper($programTitle), 'GENERAL NURSING')) {
             $code = 'GNM';
             $courseTitle = 'General Nursing Midwifery (GNM)';
