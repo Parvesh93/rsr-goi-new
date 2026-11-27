@@ -417,10 +417,10 @@ foreach ($rows as $row) {
           <p class="change-font">
             He/ She was registered under the Board/University
             <span class="bold change-font-heading-imp">{{ $row->college_name }}</span>, he/she bears
-            University Registration No
-            <span class="bold change-font-heading-imp">{{ $row->registration_no }}</span>, &amp; his/her
+            University Registration No&nbsp;&nbsp;
+            <span class="bold change-font-heading-imp">{{ $row->registration_no }}</span>&nbsp;&nbsp;, &amp; his/her
             College Roll Number is
-            <span class="bold change-font-heading-imp">{{ $row->student_id }}</span>. and passed with
+            <span class="bold change-font-heading-imp">{{ $row->student_id }}</span>, and passed with
             <span class="bold change-font-heading-imp">{{ $row->division }}</span> Division.
           </p>
 
