@@ -315,9 +315,6 @@ class NursingProvisionalController extends Controller
             'session' => 'required',
 
         ]);
-
-        dd($request->all());
-
         try {
             //Data Insert
             $nursing_provisional = new NursingProvisional();
