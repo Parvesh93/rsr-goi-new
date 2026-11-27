@@ -387,19 +387,19 @@
         @if($type === 'nursing')
             <p class="change-font" style="text-align:center;">
                 This is to certify that Mr./Ms.
-                <span class="bold change-font-heading-imp">{{ $row->name }}</span> son/daughter of
-                <span class="bold change-font-heading-imp">{{ $row->father_name }}</span> has completed
+                <span class="bold change-font-heading-imp">{{ $row->name }}</span>, son/daughter of
+                <span class="bold change-font-heading-imp">{{ $row->father_name }}</span>, has completed
                 <span class="bold change-font-heading-imp">{{ $courseTitle }}</span> course as per the curriculum of
                 Indian Nursing Council, New Delhi, Bihar Nurses Registration council, Patna from
-                <span class="bold change-font-heading-imp">{{ optional($batch)->cc_college }}</span>
+                <span class="bold change-font-heading-imp">{{ optional($batch)->cc_college }}</span>,
                 starting from <span class="bold change-font-heading-imp">{{ $startDate }}</span>
                 to <span class="bold change-font-heading-imp">{{ $endDate }}</span>.
             </p>
         @else
             <p class="change-font" style="text-align:center;">
                 This is to certify that Mr./Ms.
-                <span class="bold change-font-heading-imp">{{ $row->name }}</span> son/daughter of
-                <span class="bold change-font-heading-imp">{{ $row->father_name }}</span> has successfully completed
+                <span class="bold change-font-heading-imp">{{ $row->name }}</span>, son/daughter of
+                <span class="bold change-font-heading-imp">{{ $row->father_name }}</span>, has successfully completed
                 <span class="bold change-font-heading-imp">{{ $courseTitle }}</span> course from
                 <span class="bold change-font-heading-imp">{{ optional($batch)->cc_college }}</span>
                 starting from <span class="bold change-font-heading-imp">{{ $startDate }}</span>
@@ -411,8 +411,8 @@
             He/she was relieved from this institution in the afternoon of
             <span class="bold change-font-heading-imp">{{ $relievingDate }}</span> his/her character was
             <span class="bold change-font-heading-imp">Good</span> during the study period.<br>
-            Institution has no objection if he/she joins anywhere.<br>
-            I wish him/her for a bright future.
+            The Institution has no objection if he/she joins anywhere.<br>
+            Wishing him/her a bright future.
         </p>
 
         <div class="signature-row">
