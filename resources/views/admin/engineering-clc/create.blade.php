@@ -258,7 +258,7 @@
         "use strict";
 
         function formatEngineeringSessionTitle(title) {
-            return String(title || '').replace(/(20\\d{2})\\s*[-–]\\s*(20\\d{2})(\\s*\\(LE\\))?/gi, function(match, start, end, le) {
+            return String(title || '').replace(/(20\d{2})\s*[-–]\s*(20\d{2})(\s*\(LE\))?/gi, function(match, start, end, le) {
                 var startYear = parseInt(start, 10);
                 var endYear = parseInt(end, 10);
                 if ((endYear - startYear) >= 4) {
