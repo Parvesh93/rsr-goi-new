@@ -318,6 +318,9 @@ class DegreeClcController extends Controller
             'college_name' => 'required',
             'exam_role_no'=>'required',
             'mr_no'=>'required',
+            'honours_subject' => 'nullable|string|max:255',
+            'certificate_session_text' => 'nullable|string|max:255',
+            'examination_text' => 'nullable|string|max:255',
 
             'batch' => 'required',
             'program' => 'required',
@@ -340,6 +343,9 @@ class DegreeClcController extends Controller
             $degree_clc->name = $request->name;
             $degree_clc->father_name = $request->father_name;
             $degree_clc->mother_name = $request->mother_name;
+            $degree_clc->honours_subject = $request->honours_subject;
+            $degree_clc->certificate_session_text = $request->certificate_session_text;
+            $degree_clc->examination_text = $request->examination_text;
             $degree_clc->division = $request->division;
             $degree_clc->date = $request->dob;
         
@@ -456,6 +462,9 @@ class DegreeClcController extends Controller
             'college_name' => 'required',
             'exam_role_no'=>'required',
             'mr_no'=>'required',
+            'honours_subject' => 'nullable|string|max:255',
+            'certificate_session_text' => 'nullable|string|max:255',
+            'examination_text' => 'nullable|string|max:255',
 
             'batch' => 'required',
             'program' => 'required',
@@ -476,6 +485,9 @@ class DegreeClcController extends Controller
         $degree_clc->name = $request->name;
         $degree_clc->father_name = $request->father_name;
         $degree_clc->mother_name = $request->mother_name;
+        $degree_clc->honours_subject = $request->honours_subject;
+        $degree_clc->certificate_session_text = $request->certificate_session_text;
+        $degree_clc->examination_text = $request->examination_text;
         $degree_clc->division = $request->division;
         $degree_clc->date = $request->dob;
 
