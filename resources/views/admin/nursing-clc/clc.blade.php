@@ -353,7 +353,7 @@ foreach ($rows as $row) {
 
       if ($programShortcode === 'ANM' || str_contains(strtoupper($programTitle), 'AUXILIARY')) {
           $serialProgramCode = 'ANM';
-          $courseCertificateTitle = 'Auxiliary Nursing Midwifery (ANM)';
+          $courseCertificateTitle = 'Auxiliary Nurse Midwifery (ANM)';
           $courseCompletionTitle = 'Auxiliary Nurse Midwifery (ANM)';
       } elseif ($programShortcode === 'GNM' || str_contains(strtoupper($programTitle), 'GENERAL NURSING')) {
           $serialProgramCode = 'GNM';
@@ -418,7 +418,7 @@ foreach ($rows as $row) {
             He/ She was registered under the Board/University
             <span class="bold change-font-heading-imp">{{ $row->college_name }}</span>, he/she bears
             University Registration No&nbsp;&nbsp;
-            <span class="bold change-font-heading-imp">{{ $row->registration_no }}</span>&nbsp;&nbsp;, &amp; his/her
+            <span class="bold change-font-heading-imp">{{ $row->registration_no }}</span>, &amp; his/her
             College Roll Number is
             <span class="bold change-font-heading-imp">{{ $row->student_id }}</span>, and passed with
             <span class="bold change-font-heading-imp">{{ $row->division }}</span> Division.
