@@ -159,7 +159,7 @@
                                                         @foreach ($sessions->sortByDesc('id') as $session)
                                                             <option value="{{ $session->id }}"
                                                                 @if ($row->session_id == $session->id) selected @endif>
-                                                                {{ $session->title }}</option>
+                                                                {{ \App\Support\EngineeringCertificateFormatter::sessionTitle($session->title) }}</option>
                                                         @endforeach
                                                     @endif
                                                 </select>
@@ -269,6 +269,17 @@
     <script type="text/javascript">
         "use strict";
 
+        function formatEngineeringSessionTitle(title) {
+            return String(title || '').replace(/(20\\d{2})\\s*[-–]\\s*(20\\d{2})(\\s*\\(LE\\))?/gi, function(match, start, end, le) {
+                var startYear = parseInt(start, 10);
+                var endYear = parseInt(end, 10);
+                if ((endYear - startYear) >= 4) {
+                    endYear = startYear + 3;
+                }
+                return startYear + '-' + endYear + (le ? '(LE)' : '');
+            });
+        }
+
         $(".batch").on('change', function(e) {
             e.preventDefault(e);
             var program = $(".program");
@@ -326,7 +337,7 @@
                     $.each(response, function() {
                         $('<option/>', {
                             'value': this.id,
-                            'text': this.title
+                            'text': formatEngineeringSessionTitle(this.title)
                         }).appendTo('.session');
                     });
                 }
