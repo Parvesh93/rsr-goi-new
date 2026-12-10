@@ -327,6 +327,11 @@ $img=$row->batch->clc_college_img;
       $program = $row->program;
       $session = $row->session;
       $departmentTitle = optional(optional($program)->department)->title ?? '';
+      $sessionTitle = optional($session)->title ?? '';
+      $passingYear = '';
+      if (preg_match_all('/20\\d{2}/', $sessionTitle, $sessionYears) && !empty($sessionYears[0])) {
+          $passingYear = end($sessionYears[0]);
+      }
       $serial = str_pad((int) $row->serial_no, 4, '0', STR_PAD_LEFT);
       $issueDate = \Carbon\Carbon::parse($row->date)->format('d-m-Y');
     @endphp
@@ -346,7 +351,7 @@ $img=$row->batch->clc_college_img;
                 <h2 class="run">{{ optional($batch)->clc_college_run }}</h2>
                 <h2 class="mb-3">{{ optional($batch)->clc_college_reco }}</h2>
                 <h2>{{ optional($batch)->clc_college_app }}</h2>
-                <h3 class="mb-3"><a href="">Email: {{ optional($batch)->college_email }}</a></h3>
+                <h3 class="mb-3" style="margin-top:10px;"><a href="">Email: {{ optional($batch)->college_email }}</a></h3>
               </div>
             </div>
 
@@ -376,9 +381,12 @@ $img=$row->batch->clc_college_img;
               he/she bears University Registration No
               <span class="bold change-font-heading-imp">{{ $row->registration_no }}</span>,
               his/her College Roll Number is
-              <span class="bold change-font-heading-imp">{{ $row->student_id }}</span>.
+              <span class="bold change-font-heading-imp">{{ $row->student_id }}</span>,
+              Exam Roll No.
+              <span class="bold change-font-heading-imp">{{ $row->exam_role_no }}</span>,
               and passed with
-              <span class="bold change-font-heading-imp">{{ $row->division }}</span> Division.
+              <span class="bold change-font-heading-imp">{{ $row->division }}</span> Division@if($passingYear) in
+              <span class="bold change-font-heading-imp">{{ $passingYear }}</span>@endif.
             </p>
 
             <p class="change-font">
@@ -409,7 +417,7 @@ $img=$row->batch->clc_college_img;
                 <h2 class="run">{{ optional($batch)->clc_college_run }}</h2>
                 <h2 class="mb-3">{{ optional($batch)->clc_college_reco }}</h2>
                 <h2>{{ optional($batch)->clc_college_app }}</h2>
-                <h3><a href="">Email: {{ optional($batch)->college_email }}</a></h3>
+                <h3 style="margin-top:10px;"><a href="">Email: {{ optional($batch)->college_email }}</a></h3>
               </div>
             </div>
 
