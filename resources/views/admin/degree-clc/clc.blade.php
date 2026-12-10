@@ -203,7 +203,15 @@ $img=$row->batch->clc_college_img;
       text-transform: uppercase;
       font-size: 24px;
       text-decoration: underline;
-      margin: 13px 0 12px;
+      margin: 13px 0 2px;
+    }
+
+    .clc-subtitle {
+      text-align: center;
+      font-family: "Times New Roman", serif;
+      font-size: 18px;
+      font-weight: bold;
+      margin: 0 0 12px;
     }
 
     .subtext {
@@ -327,6 +335,13 @@ $img=$row->batch->clc_college_img;
       $program = $row->program;
       $session = $row->session;
       $departmentTitle = optional(optional($program)->department)->title ?? '';
+      $honoursSubject = trim((string) ($row->honours_subject ?? ''));
+      $sessionDisplay = trim((string) ($row->certificate_session_text ?? ''));
+      if ($sessionDisplay === '') {
+          $sessionDisplay = optional($session)->title ?? '';
+      }
+      $examinationText = trim((string) ($row->examination_text ?? ''));
+      $collegeAppDisplay = preg_replace('/,\s*BIHAR\b/i', ', BIHAR', (string) (optional($batch)->clc_college_app ?? ''));
       $serial = str_pad((int) $row->serial_no, 4, '0', STR_PAD_LEFT);
       $issueDate = \Carbon\Carbon::parse($row->date)->format('d-m-Y');
     @endphp
@@ -345,12 +360,13 @@ $img=$row->batch->clc_college_img;
                 <h1 id="add1">{{ optional($batch)->clc_college_add }}</h1>
                 <h2 class="run">{{ optional($batch)->clc_college_run }}</h2>
                 <h2 class="mb-3">{{ optional($batch)->clc_college_reco }}</h2>
-                <h2>{{ optional($batch)->clc_college_app }}</h2>
+                <h2>{{ $collegeAppDisplay }}</h2>
                 <h3 class="mb-3"><a href="">Email: {{ optional($batch)->college_email }}</a></h3>
               </div>
             </div>
 
             <h4 class="title change-font-heading">College Leaving Certificate</h4>
+            <div class="clc-subtitle">(NOT IN LIEU OF TRANSFER CERTIFICATE)</div>
 
             <div class="row1 change-font-heading">
               <div class="left"><span class="label">SL.No.:</span>&nbsp;{{ $serial }}</div>
@@ -361,13 +377,16 @@ $img=$row->batch->clc_college_img;
             <p class="change-font">
               This is to certify that Mr./Ms.
               <span class="bold change-font-heading-imp">{{ $row->name }}</span>, son/daughter of
-              <span class="bold change-font-heading-imp">{{ $row->father_name }}</span> was a
-              regular student of the
-              <span class="bold change-font-heading-imp">{{ optional($program)->title }}</span>
+              <span class="bold change-font-heading-imp">{{ $row->father_name }}</span>
+              @if(!empty($row->mother_name))
+                and <span class="bold change-font-heading-imp">{{ $row->mother_name }}</span>
+              @endif
+              was a regular student of the
+              <span class="bold change-font-heading-imp">{{ optional($program)->title }}@if($honoursSubject !== '') ({{ $honoursSubject }})@endif</span>
               course under the department of
               <span class="bold change-font-heading-imp">{{ $departmentTitle }}</span>
               in this institution during the academic session
-              <span class="bold change-font-heading-imp">{{ optional($session)->title }}</span>.
+              <span class="bold change-font-heading-imp">{{ $sessionDisplay }}</span>.
             </p>
 
             <p class="change-font">
@@ -381,8 +400,14 @@ $img=$row->batch->clc_college_img;
               <span class="bold change-font-heading-imp">{{ $row->exam_role_no }}</span>
               and M.R. No.
               <span class="bold change-font-heading-imp">{{ $row->mr_no }}</span>.
-              He/She passed with
-              <span class="bold change-font-heading-imp">{{ $row->division }}</span> Division.
+              @if($examinationText !== '')
+                He/She has passed at the
+                <span class="bold change-font-heading-imp">{{ $examinationText }}</span> with
+                <span class="bold change-font-heading-imp">{{ $row->division }}</span> Division.
+              @else
+                He/She passed with
+                <span class="bold change-font-heading-imp">{{ $row->division }}</span> Division.
+              @endif
             </p>
 
             <p class="change-font">
@@ -412,7 +437,7 @@ $img=$row->batch->clc_college_img;
                 <h1 id="add1">{{ optional($batch)->clc_college_add }}</h1>
                 <h2 class="run">{{ optional($batch)->clc_college_run }}</h2>
                 <h2 class="mb-3">{{ optional($batch)->clc_college_reco }}</h2>
-                <h2>{{ optional($batch)->clc_college_app }}</h2>
+                <h2>{{ $collegeAppDisplay }}</h2>
                 <h3><a href="">Email: {{ optional($batch)->college_email }}</a></h3>
               </div>
             </div>
@@ -428,13 +453,16 @@ $img=$row->batch->clc_college_img;
             <p class="change-font">
               This is to certify that Mr./Ms.
               <span class="bold change-font-heading-imp">{{ $row->name }}</span>, son/daughter of
-              <span class="bold change-font-heading-imp">{{ $row->father_name }}</span> was a
-              regular student of the
-              <span class="bold change-font-heading-imp">{{ optional($program)->title }}</span>
+              <span class="bold change-font-heading-imp">{{ $row->father_name }}</span>
+              @if(!empty($row->mother_name))
+                and <span class="bold change-font-heading-imp">{{ $row->mother_name }}</span>
+              @endif
+              was a regular student of the
+              <span class="bold change-font-heading-imp">{{ optional($program)->title }}@if($honoursSubject !== '') ({{ $honoursSubject }})@endif</span>
               course under the department of
               <span class="bold change-font-heading-imp">{{ $departmentTitle }}</span>
               in this institution during the academic session
-              <span class="bold change-font-heading-imp">{{ optional($session)->title }}</span>.
+              <span class="bold change-font-heading-imp">{{ $sessionDisplay }}</span>.
             </p>
 
             <p class="change-font">
