@@ -342,6 +342,14 @@
     $serialDisplay = $serial;
     $courseTitle = $programTitle;
 
+    $courseStartYear = optional($row->course_start_date)->format('Y');
+    $isBscNursing = in_array($programShortcode, ['BSN', 'BSCN', 'BSC'], true)
+        || str_contains(strtoupper($programTitle), 'B.SC');
+    $showBscHealthSciencesAffiliation = $type === 'nursing'
+        && $isBscNursing
+        && !empty($courseStartYear)
+        && (int) $courseStartYear >= 2023;
+
     if ($type === 'nursing') {
         $code = $programShortcode;
         if ($programShortcode === 'ANM' || str_contains(strtoupper($programTitle), 'AUXILIARY')) {
@@ -371,6 +379,9 @@
                 <h2 class="run">{{ optional($batch)->cc_college_run }}</h2>
                 <h2 class="mb-3">{{ optional($batch)->cc_college_reco }}</h2>
                 <h2>{{ optional($batch)->cc_college_app }}</h2>
+                @if($showBscHealthSciencesAffiliation)
+                    <h2>Affiliation to Bihar University of Health Sciences, Patna</h2>
+                @endif
                 <h3 class="mb-3"><a href="">Email: {{ optional($batch)->cc_college_email }}</a></h3>
             </div>
         </div>
@@ -389,8 +400,13 @@
                 <span class="bold change-font-heading-imp">{{ $row->name }}</span>, son/daughter of
                 <span class="bold change-font-heading-imp">{{ $row->father_name }}</span>, has completed
                 <span class="bold change-font-heading-imp">{{ $courseTitle }}</span> course as per the curriculum of
-                Indian Nursing Council, New Delhi, Bihar Nurses Registration council, Patna from
-                <span class="bold change-font-heading-imp">{{ optional($batch)->cc_college }}</span>,
+                Indian Nursing Council, New Delhi,
+                @if($showBscHealthSciencesAffiliation)
+                    Bihar University of Health Sciences, Patna
+                @else
+                    Bihar Nurses Registration Council, Patna
+                @endif
+                from <span class="bold change-font-heading-imp">{{ optional($batch)->cc_college }}</span>,
                 starting from <span class="bold change-font-heading-imp">{{ $startDate }}</span>
                 to <span class="bold change-font-heading-imp">{{ $endDate }}</span>.
             </p>
@@ -408,7 +424,7 @@
 
         <p class="change-font" style="text-align:left !important;">
             He/she was relieved from this institution in the afternoon of
-            <span class="bold change-font-heading-imp">{{ $relievingDate }}</span> his/her character was
+            <span class="bold change-font-heading-imp">{{ $relievingDate }}</span>, his/her character was
             <span class="bold change-font-heading-imp">Good</span> during the study period.<br>
             The Institution has no objection if he/she joins anywhere.<br>
             Wishing him/her a bright future.
