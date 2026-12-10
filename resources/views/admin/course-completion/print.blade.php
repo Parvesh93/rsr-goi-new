@@ -384,7 +384,7 @@
         <h4 class="title change-font-heading course-completion-title">Course Completion Certificate</h4>
 
         @if($type === 'nursing')
-            <p class="change-font">
+            <p class="change-font" style="text-align:left !important;">
                 This is to certify that Mr./Ms.
                 <span class="bold change-font-heading-imp">{{ $row->name }}</span>, son/daughter of
                 <span class="bold change-font-heading-imp">{{ $row->father_name }}</span>, has completed
@@ -406,7 +406,7 @@
             </p>
         @endif
 
-        <p class="change-font">
+        <p class="change-font" style="text-align:left !important;">
             He/she was relieved from this institution in the afternoon of
             <span class="bold change-font-heading-imp">{{ $relievingDate }}</span> his/her character was
             <span class="bold change-font-heading-imp">Good</span> during the study period.<br>
