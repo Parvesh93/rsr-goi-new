@@ -87,7 +87,7 @@
                                                 @foreach ($sessions->sortByDesc('id') as $session)
                                                     <option value="{{ $session->id }}"
                                                         @if ($selected_session == $session->id) selected @endif>
-                                                        {{ $session->title }}</option>
+                                                        {{ \App\Support\EngineeringCertificateFormatter::sessionTitle($session->title) }}</option>
                                                 @endforeach
                                             @endif
                                         </select>
