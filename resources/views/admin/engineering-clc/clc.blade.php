@@ -321,8 +321,33 @@ $img=$row->batch->clc_college_img;
 </head>
 
 <body>
-  @foreach($rows as $row) @php foreach($batches as $batch) {
-  if($batch->id===$row->batch_id) { $college_title=$batch->title; } } @endphp
+  @foreach($rows as $row)
+  @php
+    foreach($batches as $batch) {
+      if($batch->id === $row->batch_id) {
+        $college_title = $batch->title;
+      }
+    }
+
+    $rawSessionTitle = optional($row->session)->title ?? '';
+    $sessionDisplay = preg_replace_callback(
+      '/(20\\d{2})\\s*[-–]\\s*(20\\d{2})(\\s*\\(LE\\))?/i',
+      function ($matches) {
+        $startYear = (int) $matches[1];
+        $endYear = (int) $matches[2];
+        $suffix = !empty($matches[3]) ? '(LE)' : '';
+
+        if (($endYear - $startYear) >= 4) {
+          $endYear = $startYear + 3;
+        }
+
+        return $startYear . '-' . $endYear . $suffix;
+      },
+      $rawSessionTitle
+    );
+
+    $examYear = \Carbon\Carbon::parse($row->date)->format('Y');
+  @endphp
 
   <div class="printable">
 
@@ -378,16 +403,18 @@ $img=$row->batch->clc_college_img;
             <span class="bold change-font-heading-imp">{{$row->mother_name}}</span>, was a student of
             this college, enrolled in the course
             <span class="bold change-font-heading-imp">{{$row->program->title}}</span>, for the session
-            <span class="bold change-font-heading-imp">{{$row->session->title}}</span>.
+            <span class="bold change-font-heading-imp">{{ $sessionDisplay }}</span>.
           </p>
 
           <p class="change-font">
-            He/She was registered under the Board/University
-            <span class="bold change-font-heading-imp">{{$row->college_name}}</span>, bearing University Registration No <span
-              class="bold change-font-heading-imp">{{$row->registration_no}}</span>,
-            his/her College Roll Number is <span class="bold change-font-heading-imp">{{$row->student_id}}</span>.
-            and passed with
-            <span class="bold change-font-heading-imp">{{$row->division}}</span> Division.
+            He/She was registered under
+            <span class="bold change-font-heading-imp">{{ $row->college_name }}</span>, bearing Registration No
+            <span class="bold change-font-heading-imp">{{ $row->registration_no }}</span>,
+            his/her College Roll Number is
+            <span class="bold change-font-heading-imp">{{ $row->student_id }}</span>.
+            He/She has passed the Diploma Examination held by SBTE, Patna in the month of December,
+            <span class="bold change-font-heading-imp">{{ $examYear }}</span> with
+            <span class="bold change-font-heading-imp">{{ $row->division }}</span> Division.
           </p>
 
           <p class="change-font">
@@ -461,17 +488,17 @@ $img=$row->batch->clc_college_img;
             <span class="bold change-font-heading-imp">{{$row->mother_name}}</span>, was a student of
             this college, enrolled in the course
             <span class="bold change-font-heading-imp">{{$row->program->title}}</span>, for the session
-            <span class="bold change-font-heading-imp">{{$row->session->title}}</span>.
+            <span class="bold change-font-heading-imp">{{ $sessionDisplay }}</span>.
           </p>
 
           <p class="change-font">
-            He/She was registered under the
-            <span class="bold change-font-heading-imp">{{$row->college_name}}</span>. He/she bears
+            He/She was registered under
+            <span class="bold change-font-heading-imp">{{ $row->college_name }}</span>. He/she bears
             <span class="bold change-font-heading-imp">GOOD MORAL CHARACTER</span>. I wish him/her all
             success in future.
           </p>
           <p class="change-font">
-              During his/her period of study, he/she maintained good conduct and satisfactory academic
+              During period of study, he/she maintained good conduct and satisfactory academic
               performance. He/She has completed all necessary formalities for the issuance of this College Character Certificate.
           </p>
 
