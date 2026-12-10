@@ -385,8 +385,8 @@ $img=$row->batch->clc_college_img;
               Exam Roll No.
               <span class="bold change-font-heading-imp">{{ $row->exam_role_no }}</span>,
               and passed with
-              <span class="bold change-font-heading-imp">{{ $row->division }}</span> Division@if($passingYear) in
-              <span class="bold change-font-heading-imp">{{ $passingYear }}</span>@endif.
+              <span class="bold change-font-heading-imp">{{ $row->division }}</span> Division
+              in <span class="bold change-font-heading-imp">{{ $passingYear }}</span>.
             </p>
 
             <p class="change-font">
