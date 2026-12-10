@@ -347,6 +347,17 @@ foreach ($rows as $row) {
       $sessionTitle = optional($session)->title ?? '';
       $departmentTitle = optional(optional($program)->department)->title ?? '';
 
+      $sessionStartYear = null;
+      if (preg_match('/(20\d{2})/', $sessionTitle, $sessionYearMatch)) {
+          $sessionStartYear = (int) $sessionYearMatch[1];
+      }
+
+      $isBscNursing = in_array($programShortcode, ['BSN', 'BSCN', 'BSC'], true)
+          || str_contains(strtoupper($programTitle), 'B.SC');
+      $showBscHealthSciencesAffiliation = $isBscNursing
+          && !is_null($sessionStartYear)
+          && $sessionStartYear >= 2023;
+
       $serialProgramCode = $programShortcode;
       $courseCertificateTitle = $programTitle;
       $courseCompletionTitle = $programTitle;
@@ -388,6 +399,9 @@ foreach ($rows as $row) {
               <h2 class="run">{{ optional($batch)->clc_college_run }}</h2>
               <h2 class="mb-3">{{ optional($batch)->clc_college_reco }}</h2>
               <h2>{{ optional($batch)->clc_college_app }}</h2>
+              @if($showBscHealthSciencesAffiliation)
+                <h2>Affiliation to Bihar University of Health Sciences, Patna</h2>
+              @endif
               <h3 class="mb-3"><a href="">Email: {{ optional($batch)->college_email }}</a></h3>
             </div>
           </div>
@@ -452,6 +466,9 @@ foreach ($rows as $row) {
               <h2 class="run">{{ optional($batch)->clc_college_run }}</h2>
               <h2 class="mb-3">{{ optional($batch)->clc_college_reco }}</h2>
               <h2>{{ optional($batch)->clc_college_app }}</h2>
+              @if($showBscHealthSciencesAffiliation)
+                <h2>Affiliation to Bihar University of Health Sciences, Patna</h2>
+              @endif
               <h3 class="mb-3"><a href="">Email: {{ optional($batch)->college_email }}</a></h3>
             </div>
           </div>
