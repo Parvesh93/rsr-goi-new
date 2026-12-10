@@ -187,6 +187,27 @@
                                                 </div>
                                             </div>
 
+                                            <div class="form-group col-md-6">
+                                                <label for="honours_subject">Honours Subject</label>
+                                                <input type="text" class="form-control" name="honours_subject"
+                                                    id="honours_subject" value="{{ old('honours_subject') }}"
+                                                    placeholder="e.g. Chemistry, History">
+                                            </div>
+
+                                            <div class="form-group col-md-6">
+                                                <label for="certificate_session_text">Session Text (Certificate)</label>
+                                                <input type="text" class="form-control" name="certificate_session_text"
+                                                    id="certificate_session_text" value="{{ old('certificate_session_text') }}"
+                                                    placeholder="Leave blank to use selected session">
+                                            </div>
+
+
+                                            <div class="form-group col-md-6">
+                                                <label for="examination_text">Examination Text</label>
+                                                <input type="text" class="form-control" name="examination_text"
+                                                    id="examination_text" value="{{ old('examination_text') }}"
+                                                    placeholder="e.g. T.D.C. PART-III Examination-2024">
+                                            </div>
 
                                             <div class="form-group col-md-6">
                                                 <label for="division">{{ 'Student Passing Division' }}
