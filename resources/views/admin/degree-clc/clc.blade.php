@@ -336,6 +336,10 @@ $img=$row->batch->clc_college_img;
       $session = $row->session;
       $departmentTitle = optional(optional($program)->department)->title ?? '';
       $honoursSubject = trim((string) ($row->honours_subject ?? ''));
+      $programDisplayTitle = optional($program)->title ?? '';
+      if ($honoursSubject !== '') {
+          $programDisplayTitle .= ' (' . $honoursSubject . ')';
+      }
       $sessionDisplay = trim((string) ($row->certificate_session_text ?? ''));
       if ($sessionDisplay === '') {
           $sessionDisplay = optional($session)->title ?? '';
@@ -382,7 +386,7 @@ $img=$row->batch->clc_college_img;
                 and <span class="bold change-font-heading-imp">{{ $row->mother_name }}</span>
               @endif
               was a regular student of the
-              <span class="bold change-font-heading-imp">{{ optional($program)->title }}@if($honoursSubject !== '') ({{ $honoursSubject }})@endif</span>
+              <span class="bold change-font-heading-imp">{{ $programDisplayTitle }}</span>
               course under the department of
               <span class="bold change-font-heading-imp">{{ $departmentTitle }}</span>
               in this institution during the academic session
@@ -458,7 +462,7 @@ $img=$row->batch->clc_college_img;
                 and <span class="bold change-font-heading-imp">{{ $row->mother_name }}</span>
               @endif
               was a regular student of the
-              <span class="bold change-font-heading-imp">{{ optional($program)->title }}@if($honoursSubject !== '') ({{ $honoursSubject }})@endif</span>
+              <span class="bold change-font-heading-imp">{{ $programDisplayTitle }}</span>
               course under the department of
               <span class="bold change-font-heading-imp">{{ $departmentTitle }}</span>
               in this institution during the academic session
