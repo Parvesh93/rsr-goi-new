@@ -417,7 +417,7 @@ $img=$row->batch->clc_college_img;
                 <h2 class="run">{{ optional($batch)->clc_college_run }}</h2>
                 <h2 class="mb-3">{{ optional($batch)->clc_college_reco }}</h2>
                 <h2>{{ optional($batch)->clc_college_app }}</h2>
-                <h3 style="margin-top:10px;"><a href="">Email: {{ optional($batch)->college_email }}</a></h3>
+                <h3 style="margin-top:18px;"><a href="">Email: {{ optional($batch)->college_email }}</a></h3>
               </div>
             </div>
 
