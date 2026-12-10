@@ -80,8 +80,7 @@
   
     
      .change-font {
-         text-align: justify;
-         text-justify: inter-word;
+         text-align: left !important;
         font-family: "Times-Roman" !important;
         font-style: italic !important;
     }
@@ -347,7 +346,7 @@
         $code = $programShortcode;
         if ($programShortcode === 'ANM' || str_contains(strtoupper($programTitle), 'AUXILIARY')) {
             $code = 'ANM';
-            $courseTitle = 'Auxiliary Nursing Midwifery (ANM)';
+            $courseTitle = 'Auxiliary Nurse Midwifery(ANM)';
         } elseif ($programShortcode === 'GNM' || str_contains(strtoupper($programTitle), 'GENERAL NURSING')) {
             $code = 'GNM';
             $courseTitle = 'General Nursing Midwifery (GNM)';
@@ -385,7 +384,7 @@
         <h4 class="title change-font-heading course-completion-title">Course Completion Certificate</h4>
 
         @if($type === 'nursing')
-            <p class="change-font" style="text-align:center;">
+            <p class="change-font">
                 This is to certify that Mr./Ms.
                 <span class="bold change-font-heading-imp">{{ $row->name }}</span>, son/daughter of
                 <span class="bold change-font-heading-imp">{{ $row->father_name }}</span>, has completed
@@ -396,7 +395,7 @@
                 to <span class="bold change-font-heading-imp">{{ $endDate }}</span>.
             </p>
         @else
-            <p class="change-font" style="text-align:center;">
+            <p class="change-font">
                 This is to certify that Mr./Ms.
                 <span class="bold change-font-heading-imp">{{ $row->name }}</span>, son/daughter of
                 <span class="bold change-font-heading-imp">{{ $row->father_name }}</span>, has successfully completed
